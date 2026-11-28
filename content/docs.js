@@ -66,9 +66,9 @@ export const DOCS = [
   },
   {
     name: "sealForge",
-    where: "sealforge.mintlify.app",
+    where: "docs.sealforge.auction",
     cta: "Read docs",
-    href: "https://sealforge.mintlify.app/overview",
+    href: "https://docs.sealforge.auction/overview",
     line:
       "Sealed-bid auctions on Zcash testnet: the SF1 protocol spec, FROST 2-of-3 trustee escrow, refund privacy, and how anyone recomputes an auction's result from the chain.",
   },
