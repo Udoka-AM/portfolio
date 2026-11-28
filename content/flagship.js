@@ -125,8 +125,8 @@ export const FLAGSHIP = [
     ],
     next: "Not yet: mainnet needs caps, independent trustees and an external review.",
     links: [
-      { label: "sealforge.udokaam.dev", href: "https://sealforge.udokaam.dev/" },
-      { label: "Audit view", href: "https://sealforge.udokaam.dev/audit/" },
+      { label: "sealforge.auction", href: "https://sealforge.auction/" },
+      { label: "Audit view", href: "https://sealforge.auction/audit/K7GHHBC4GP" },
       { label: "Code", href: "https://github.com/Udoka-AM/sealForge" },
     ],
   },
