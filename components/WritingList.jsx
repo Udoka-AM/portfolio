@@ -10,6 +10,15 @@ const formatDate = (iso) =>
     timeZone: "UTC",
   });
 
+/** "https://forum.zcashcommunity.com/t/…" → "forum.zcashcommunity.com" */
+const host = (url) => {
+  try {
+    return new URL(url).host.replace(/^www\./, "");
+  } catch {
+    return "";
+  }
+};
+
 export default function WritingList() {
   // Scaffolds still build a preview page, but the homepage lists only
   // published pieces: an undated "Draft" tile reads as an abandoned blog.
@@ -21,6 +30,47 @@ export default function WritingList() {
 
       <div className={s.grid}>
         {posts.map((w) => {
+          // A piece published elsewhere. The title carries the primary link
+          // and stretches over the tile, so the card is still one click target,
+          // while the discussion link sits above it rather than inside it — an
+          // anchor cannot contain another anchor.
+          if (w.external) {
+            return (
+              <article className={`tile-interactive ${s.tile} ${s.out}`} key={w.slug}>
+                <span className={s.topic}>[{w.topic}]</span>
+                <h3 className={s.title}>
+                  <a
+                    className={s.stretch}
+                    href={w.external}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {w.title}
+                  </a>
+                </h3>
+                <p className={s.blurb}>{w.blurb}</p>
+                <div className={s.foot}>
+                  <span className={s.words}>
+                    {w.date ? `${formatDate(w.date)} · ` : ""}
+                    {host(w.external)}
+                  </span>
+                  {w.discuss ? (
+                    <a
+                      className={s.discuss}
+                      href={w.discuss}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Discuss ↗
+                    </a>
+                  ) : (
+                    <span className={s.action}>Read ↗</span>
+                  )}
+                </div>
+              </article>
+            );
+          }
+
           const body = (
             <>
               <span className={s.topic}>[{w.topic}]</span>

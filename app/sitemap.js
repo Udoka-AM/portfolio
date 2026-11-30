@@ -16,7 +16,8 @@ export default function sitemap() {
       priority: 1,
     },
     // Drafts are excluded — getAllPosts omits them by default.
-    ...getAllPosts().map((p) => ({
+    // External pieces are excluded too: this site does not serve them.
+    ...getAllPosts().filter((p) => !p.external).map((p) => ({
       url: `${SITE}/writing/${p.slug}/`,
       lastModified: p.date ? new Date(p.date) : new Date("2026-09-03"),
       changeFrequency: "yearly",

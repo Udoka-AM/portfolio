@@ -136,6 +136,9 @@ const files = readdirSync(DIR).filter((f) => f.endsWith(".md") && !f.startsWith(
 for (const file of files) {
   const slug = file.replace(/\.md$/, "");
   const { data, content } = matter(readFileSync(path.join(DIR, file), "utf8"));
+  // An external piece has no page here to share, and the site it points at
+  // brings its own card. A file here would be an orphan nothing links to.
+  if (data.external) continue;
   const words = content.trim().split(/\s+/).filter(Boolean).length;
   const res = new ImageResponse(
     card({ title: data.title ?? slug, topic: data.topic ?? "", minutes: Math.max(1, Math.round(words / 220)) }),

@@ -22,7 +22,9 @@ const cdata = (s = "") => `<![CDATA[${String(s).replace(/]]>/g, "]]]]><![CDATA[>
  * HTML with absolute URLs, so images and links survive the trip.
  */
 export function GET() {
-  const posts = getAllPosts();
+  // An external piece has no content here to syndicate, and its item would
+  // point readers at a link this feed cannot render.
+  const posts = getAllPosts().filter((p) => !p.external);
   const latest = posts[0]?.date;
 
   const items = posts

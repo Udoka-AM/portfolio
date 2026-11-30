@@ -12,7 +12,11 @@ const ORIGIN = "https://udokaam.dev";
 // Drafts get a page so they can be previewed and shared, but they are kept out
 // of the sitemap and marked noindex until dated.
 export function generateStaticParams() {
-  return getAllPosts({ includeDrafts: true }).map((p) => ({ slug: p.slug }));
+  return getAllPosts({ includeDrafts: true })
+    // An external piece is a pointer, not a page — an empty route here would
+    // compete with the copy that actually holds the text.
+    .filter((p) => !p.external)
+    .map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }) {

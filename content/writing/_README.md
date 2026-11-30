@@ -18,6 +18,20 @@ draft: false       # true keeps it noindex and unlinked
 ---
 ```
 
+For a piece published somewhere else, add `external` and the tile links out
+instead of to a page here:
+
+```yaml
+external: "https://example.com/the-piece/"
+discuss: "https://forum.example.org/t/thread/123"   # optional second link
+```
+
+No route, OG card, sitemap entry or feed item is produced for it — this site
+does not serve the text, and a stub competing with the real copy is exactly the
+duplicate-content problem the canonical rules below exist to avoid. The body of
+the markdown file is never rendered; keep it to a note about where the piece
+lives.
+
 Word count and reading time are derived from the prose — never write them by
 hand, they will go stale.
 
